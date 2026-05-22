@@ -23,19 +23,26 @@
 
 ### Step 1 · 确认装好了
 
-打开终端，跑：
+按你使用的 agent runtime 选择安装目录：
 
 ```bash
+# Claude Code
 ls ~/.claude/skills/dev-dispatcher/
+
+# OpenClaw
+ls ~/.openclaw/workspace/skills/dev-dispatcher/
+
+# Codex
+ls "${CODEX_HOME:-$HOME/.codex}/skills/dev-dispatcher/"
 ```
 
 应该看到：`SKILL.md` `USER-GUIDE.md`（本文件）`references/` `tests/`。如果没有 → 这个 skill 没装。
 
-在 Claude Code 里说：
+在 Claude Code / OpenClaw / Codex 里说：
 
 > "dev-dispatcher 这个 skill 装了吗？"
 
-Claude 会查并告诉你。
+agent 会查并告诉你。
 
 ### Step 2 · 第一次跑（实战例子）
 
@@ -43,10 +50,10 @@ Claude 会查并告诉你。
 
 ```bash
 cd ~/your-real-project   # 替换为你自己的项目路径
-claude                    # 启动 Claude Code
+# 启动 Claude Code / OpenClaw / Codex 任一 agent runtime
 ```
 
-然后**对 Claude 说**（关键词触发，不用记命令）：
+然后**对 agent 说**（关键词触发，不用记命令）：
 
 > 我要在用户表加 last_login_at 字段记录最后登录时间，前端不展示，**这个任务该怎么搞**？
 
@@ -100,10 +107,10 @@ ls: web 项目（next.js + prisma）| DB: prisma/schema.prisma | e2e: tests/e2e/
 
 ### Step 4 · 你应该做什么
 
-**dispatcher 给的是清单，不是执行**。它告诉你"该用哪些 skill"，**你**或 Claude 主动调用每一步。
+**dispatcher 给的是清单，不是执行**。它告诉你"该用哪些 skill"，**你**或当前 agent 主动调用每一步。
 
 - 顺次跑推荐序列里的 step 1-7
-- 每步用对应 skill 时再对 Claude 说"用 matt:grill-with-docs 帮我..."（**显式触发那个 skill**）
+- 每步用对应 skill 时再对 agent 说"用 matt:grill-with-docs 帮我..."（**显式触发那个 skill**）
 - 跑到 step 6 review 通过、step 7 人工验收 OK → 任务完成
 
 ---
@@ -161,7 +168,7 @@ dispatcher 给每个任务打 5 个 0-4 分：
 
 ### 3.3 推荐调用序列
 
-**dispatcher 不替你跑这些 skill**——它只列。你或 Claude 主动调。每个 skill 在主对话里**显式说出来触发**：
+**dispatcher 不替你跑这些 skill**——它只列。你或当前 agent 主动调。每个 skill 在主对话里**显式说出来触发**：
 
 - "用 matt:grill-with-docs 帮我锁需求"
 - "用 superpowers:writing-plans 出实施计划"
@@ -198,7 +205,7 @@ CLAUDE.md §〇 任务分级里 TRIVIAL 的不走 dispatcher。SUBSTANTIAL（多
 
 ### 5.2 文件位置 + 完整模板
 
-在项目根目录下创建 `.claude/dispatcher.yaml`：
+在项目根目录下创建 `.claude/dispatcher.yaml`、`.openclaw/dispatcher.yaml` 或 `.codex/dispatcher.yaml`：
 
 ```yaml
 project_name: my-fintech-app
@@ -237,7 +244,7 @@ upgrade_keywords:                 # 自定义关键词触发升档
 
 ```bash
 cd ~/your-project
-# 在 Claude Code 里说：
+# 在 Claude Code / OpenClaw / Codex 里说：
 # "用 dispatcher 看一下加 payment refund 功能怎么走"
 ```
 
@@ -348,9 +355,9 @@ dispatcher 是**实验性 skill**（v3.1.1 ready for experimental use），有 2
 **遇到 dispatcher 出错时**：
 
 1. 把当时的任务描述 + dispatcher 输出复制下来
-2. 告诉 Claude："dispatcher 给的这个 L 等级不对，应该是 X，因为 Y"
-3. Claude 会决定是 v4 候选还是 dispatcher 自身 bug
-4. v4 候选会被记录到本工作区 `docs/superpowers/specs/2026-05-21-dev-dispatcher-design.md` 的 §8 v4 排除项
+2. 告诉当前 agent："dispatcher 给的这个 L 等级不对，应该是 X，因为 Y"
+3. agent 会决定是 v4 候选还是 dispatcher 自身 bug
+4. v4 候选应记录到项目公开 issue、CHANGELOG 或后续版本计划中
 
 **这就是持续 dogfood**——你不需要主动跑测试，平时用 dispatcher 撞到 finding 时记录就够。
 

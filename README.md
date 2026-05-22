@@ -2,7 +2,7 @@
 
 A workflow dispatcher for AI-assisted software development.
 
-dev-dispatcher is a Claude Code / OpenClaw skill that turns a vague development request into a concrete engineering workflow: complexity level, risk dimensions, required quality gates, and the right sequence of supporting skills.
+dev-dispatcher is a portable skill for Claude Code, OpenClaw, and Codex. It turns a vague development request into a concrete engineering workflow: complexity level, risk dimensions, required quality gates, and the right sequence of supporting skills.
 
 It answers the question every AI coding session eventually hits:
 
@@ -26,7 +26,7 @@ The goal is not more ceremony. The goal is proportional engineering discipline.
 
 ## How It Works
 
-1. Project scan: read-only inspection of project structure, dependencies, database/migration files, tests, git context, and optional .claude/dispatcher.yaml.
+1. Project scan: read-only inspection of project structure, dependencies, database/migration files, tests, git context, and optional dispatcher configuration.
 2. Override loading: apply project-specific critical paths, custom dimensions, keyword upgrades, and tool substitutions.
 3. Gap detection: identify which missing facts could change the complexity level.
 4. Targeted questions: ask up to three high-leverage questions, or up to five in degraded mode.
@@ -45,18 +45,27 @@ The goal is not more ceremony. The goal is proportional engineering discipline.
 
 ## Install
 
-Clone this repository into your Claude Code skills directory:
+Clone this repository into the skill directory for your agent runtime.
+
+Claude Code:
 
 ~~~bash
 git clone https://github.com/Richchen-maker/dev-dispatcher.git ~/.claude/skills/dev-dispatcher
 ~~~
 
-For OpenClaw workspace usage:
+OpenClaw:
 
 ~~~bash
 mkdir -p ~/.openclaw/workspace/skills
 git clone https://github.com/Richchen-maker/dev-dispatcher.git ~/.openclaw/workspace/skills/dev-dispatcher
 openclaw skills info dev-dispatcher
+~~~
+
+Codex:
+
+~~~bash
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
+git clone https://github.com/Richchen-maker/dev-dispatcher.git "${CODEX_HOME:-$HOME/.codex}/skills/dev-dispatcher"
 ~~~
 
 ## Usage
@@ -86,7 +95,11 @@ Trigger phrases include:
 
 ## Project-Level Configuration
 
-Add .claude/dispatcher.yaml in your project root to tune routing:
+Add one of these files in your project root to tune routing:
+
+- .claude/dispatcher.yaml
+- .openclaw/dispatcher.yaml
+- .codex/dispatcher.yaml
 
 ~~~yaml
 project_name: my-fintech-app

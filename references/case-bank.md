@@ -114,7 +114,7 @@ distance(task, case) = Σ|task.Di - case.Di|,  i = 1..N
 
 ## 5. 自定义维度场景（extra_dimensions 启用，v3.2 修正）
 
-当项目 `.claude/dispatcher.yaml` 启用 `extra_dimensions[].affects_L_max=true`：
+当项目 `.claude/dispatcher.yaml`, `.openclaw/dispatcher.yaml`, or `.codex/dispatcher.yaml` 启用 `extra_dimensions[].affects_L_max=true`：
 
 - 任务向量变 5+N 维，判例向量仍 5 维
 - **v3.2 修法：部分维度匹配**——仅在 D1..D5 共有维度上算 L1 距离（不再跳过判例），输出时显式标 "判例库无 D6+ 自定义维度参考，最近邻基于 5 维（D1..D5）计算"

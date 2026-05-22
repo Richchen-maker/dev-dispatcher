@@ -42,7 +42,7 @@ dispatcher 扫描任务描述，命中关键词即对应维度最低分锚定到
 
 **叠加规则**：同时命中多个关键词时，每个维度取**该维度上的最大锚定值**。然后 max 计算最终 L。
 
-**项目级 `upgrade_keywords` override**：可在 `.claude/dispatcher.yaml` 加自定义关键词（合并不覆盖）。
+**项目级 `upgrade_keywords` override**：可在 `.claude/dispatcher.yaml`, `.openclaw/dispatcher.yaml`, or `.codex/dispatcher.yaml` 加自定义关键词（合并不覆盖）。
 
 ## 3. 置信度加权公式（**v2 修 I4**）
 
@@ -82,7 +82,7 @@ confidence_label =
 
 ## 5. 项目级 override（消费规则，与 SKILL.md §Phase 0.5 互引）
 
-dispatcher 在 Phase 0 读 `<project>/.claude/dispatcher.yaml`（可不存在）。
+dispatcher 在 Phase 0 读 `<project>/.claude/dispatcher.yaml, <project>/.openclaw/dispatcher.yaml, or <project>/.codex/dispatcher.yaml`（可不存在）。
 
 ### 5.1 字段 schema
 
